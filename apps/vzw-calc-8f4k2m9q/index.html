@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Verizon plan estimator</title>
+    <link rel="icon" href="/public/images/smirk-cat.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/public/css/theme.css" />
+    <link rel="stylesheet" href="/src/styles/calculator.css" />
+  </head>
+  <body class="vzw-calc">
+    <div id="sticky-summary" class="sticky-summary" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="page page--calc">
+      <header class="site-header site-header--compact">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="/public/images/smirk-cat.png" alt="" width="48" height="48" />
+          </div>
+          <div class="brand-text">
+            <p class="brand-title">Verizon wireless</p>
+            <p class="brand-subtitle">Plan & savings estimator</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero hero--compact">
+          <h1>Verizon wireless options</h1>
+          <p>
+            Four phones plus Apple Watch Ultra on Verizon myPlan. Estimates use Dec&nbsp;3, 2026 bill
+            structure ($269.55/mo) with editable surcharges. All math runs locally in your browser.
+          </p>
+        </section>
+
+        <form id="calculator-form" autocomplete="off">
+          <section class="card" aria-labelledby="presets-heading">
+            <h2 id="presets-heading" class="card-heading">Scenario presets</h2>
+            <div id="preset-buttons" class="preset-row"></div>
+          </section>
+
+          <section class="card" aria-labelledby="lines-heading">
+            <h2 id="lines-heading" class="card-heading">Phone lines</h2>
+            <p class="card-lead">Per-line plan (4+ lines, Auto Pay). James’s Ultimate&nbsp;1.0 stays $55 through Sep&nbsp;24, 2028 while unchanged.</p>
+            <div id="line-controls"></div>
+          </section>
+
+          <section class="card" aria-labelledby="addons-heading">
+            <h2 id="addons-heading" class="card-heading">Perks &amp; add-ons</h2>
+            <div class="toggle-stack" id="addon-toggles"></div>
+          </section>
+
+          <section class="card" aria-labelledby="watch-heading">
+            <h2 id="watch-heading" class="card-heading">Apple Watch Ultra 3 (cellular)</h2>
+            <p class="field-hint">50% Number Share discount when at least one phone is on Plus or Ultimate.</p>
+            <div id="watch-control"></div>
+          </section>
+
+          <section class="card" aria-labelledby="fees-input-heading">
+            <h2 id="fees-input-heading" class="card-heading">Surcharges &amp; taxes</h2>
+            <p class="field-hint">Anchored to $43.06 on the Dec&nbsp;3 bill ($35.10 phones + $7.96 watch).</p>
+            <div class="form-grid form-grid--fees">
+              <div class="form-field">
+                <label for="phone-fees">Phone lines (surcharges + taxes)</label>
+                <input
+                  id="phone-fees"
+                  type="number"
+                  name="phoneFees"
+                  min="0"
+                  max="200"
+                  step="0.01"
+                  value="35.10"
+                  inputmode="decimal"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="form-field">
+                <label for="watch-fees">Watch (surcharges + taxes)</label>
+                <input
+                  id="watch-fees"
+                  type="number"
+                  name="watchFees"
+                  min="0"
+                  max="50"
+                  step="0.01"
+                  value="7.96"
+                  inputmode="decimal"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="loyalty-heading">
+            <h2 id="loyalty-heading" class="card-heading">Loyalty discount (optional)</h2>
+            <div id="loyalty-controls"></div>
+          </section>
+
+          <section class="card" aria-labelledby="carrier-apple-heading">
+            <h2 id="carrier-apple-heading" class="card-heading">Apple One for carrier comparisons</h2>
+            <p class="field-hint">Verizon perk pricing applies only on Verizon; other carriers use this setting.</p>
+            <div id="apple-alt-control"></div>
+          </section>
+
+          <div class="view-toggle-wrap">
+            <fieldset class="segmented" id="period-segment" aria-label="Bill period">
+              <legend class="visually-hidden">Show amounts per month or per year</legend>
+            </fieldset>
+          </div>
+
+          <section class="card" aria-labelledby="breakdown-heading">
+            <h2 id="breakdown-heading" class="card-heading">Your Verizon estimate</h2>
+            <div id="breakdown"></div>
+            <div id="warnings" class="callout-stack"></div>
+          </section>
+
+          <section class="card" aria-labelledby="compare-heading">
+            <h2 id="compare-heading" class="card-heading">Compare options</h2>
+            <div id="compare-table" class="table-wrap"></div>
+          </section>
+
+          <details class="card collapsible">
+            <summary>Other carriers (Visible, US Mobile, Xfinity)</summary>
+            <div id="alts-detail"></div>
+          </details>
+
+          <details class="card collapsible">
+            <summary>Network priority (QCI&nbsp;8 vs QCI&nbsp;9)</summary>
+            <div id="priority-detail" class="prose"></div>
+          </details>
+
+          <details class="card collapsible">
+            <summary>Key caveats &amp; next steps</summary>
+            <div id="caveats-detail" class="prose"></div>
+          </details>
+
+          <details class="card collapsible">
+            <summary>Dec&nbsp;3 bill reference (no account details)</summary>
+            <div id="bill-reference" class="table-wrap"></div>
+          </details>
+        </form>
+      </main>
+
+      <footer class="site-footer">
+        <p>Estimates only — not from Verizon. Dec&nbsp;2026 pricing sources in-app.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
